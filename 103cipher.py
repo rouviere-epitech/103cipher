@@ -136,7 +136,7 @@ def cipher(tab:list):
         exit(84)
     if usage(sys.argv[1]) == 1:
         exit(0)
-    if len(tab) < 4:
+    if len(tab) != 4:
         exit(84)
     if len(sys.argv[1]) == 0 or len(sys.argv[2]) == 0:
         exit(84)
