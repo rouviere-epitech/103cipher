@@ -45,8 +45,10 @@ def print_matrice(array:list):
     cote = len(array)
     for a in range(cote):
         for b in range(len(array[a])):
-            print(array[a][b], end="    ")
-        print()
+            if b != len(array[a]) - 1:
+                print(array[a][b], end="    ")
+            else:
+                print(array[a][b])
     print()
 
 def redefine_matrice(key:list, message:list, total:int):
