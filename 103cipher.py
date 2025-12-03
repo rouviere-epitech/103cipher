@@ -39,7 +39,8 @@ def usage(flag:str):
     if flag == "-h":
         with open('usage.txt', 'r') as f:
             print(f.read())
-        exit(84)
+        return 1
+    return 0
 
 def print_matrice(array:list):
     cote = len(array)
