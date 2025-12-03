@@ -46,7 +46,7 @@ def print_matrice(array:list):
     for a in range(cote):
         for b in range(len(array[a])):
             if b != len(array[a]) - 1:
-                print(array[a][b], end="    ")
+                print(array[a][b], end=" ")
             else:
                 print(array[a][b])
     print()
@@ -76,11 +76,15 @@ def crypt_matrice(key:list, message:list):
             for pos in range(len(key)):
                 res += (message[cols][pos] * key[pos][rows])
             rows+=1
-            print(res, end = " ")
+            if cols != len(message)-1:
+                print(res, end = " ")
+            elif rows != len(key):
+                print(res, end=" ")
+            else:
+                print(res)
             res = 0
         rows = 0
         cols+=1
-    print()
 
 def transpose_matrice(message):
     matrice = [[0 for _ in range(len(message))] for _ in range(len(message[0]))]
@@ -88,11 +92,15 @@ def transpose_matrice(message):
         for y in range(len(message[0])):
             matrice[y][x] = message[x][y]
 
-def get_crypted_message(message:str):
-    count = 0
+def get_message_size(message:str):
+    count = 1
     for i in range(len(message)):
         if message[i] == " ":
             count+=1
+    return count
+
+def get_crypted_message(message:str):
+    count = get_message_size(message)
     cote = math.sqrt(count)
     if cote != int(cote):
         cote+=1
@@ -144,6 +152,8 @@ def cipher(tab:list):
         print_matrice(matrice)
         matrix = mirror_matrice(matrice)
         print_matrice(matrix)
+        mao = redefine_matrice(key, matrix, len(matrix)*len(matrix)-1)
+        print_matrice(mao)
         print("Decrypted message:")
         exit(0)
     exit(84)
