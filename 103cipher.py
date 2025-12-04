@@ -66,7 +66,7 @@ def print_message(decrypted_matrix:list):
     print("Decrypted message:")
     print(message)
 
-# Crypt :
+# Crypt:
 
 def redefine_matrice(key:list, message:list, total:int):
     size = len(key)
