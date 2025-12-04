@@ -215,6 +215,7 @@ def cipher(tab:list):
         crypt_matrice(key, matrice)
         exit(0)
     if int(sys.argv[3]) == 1:
+        key = inverse_matrix(key)
         print_matrice(key)
         encrypted_matrix = get_encrypted_matrix_from_string(sys.argv[1], len(key))
         decrypted_matrix = multiply_matrices(encrypted_matrix, key)
